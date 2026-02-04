@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Surprise for Vinay ♡</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { 
+            --bg-pink: #ffb6c1; 
+            --accent-pink: #ff69b4; 
+            --card-white: rgba(255, 255, 255, 0.95); 
+        }
+
+        body { 
+            margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; 
+            background-color: var(--bg-pink); overflow-x: hidden; color: #444;
+        }
+
+        .heart-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        .white-heart { position: absolute; color: white; opacity: 0.8; animation: floatUp 6s linear infinite; }
+        @keyframes floatUp { 0% { transform: translateY(110vh) rotate(0deg); opacity: 0.8; } 100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; } }
+
+        .page { display: none; min-height: 100vh; width: 100vw; flex-direction: column; justify-content: center; align-items: center; position: absolute; z-index: 10; padding: 20px; box-sizing: border-box; }
+        .active-page { display: flex; animation: fadeIn 0.6s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .card { background: var(--card-white); border-radius: 30px; padding: 25px; width: 100%; max-width: 360px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.1); border: 2px solid white; }
+        h1 { color: var(--accent-pink); margin-top: 0; font-size: 1.5rem; }
+        .score-box { font-weight: bold; color: var(--accent-pink); margin-bottom: 10px; font-size: 0.9rem; }
+
+        /* Love Meter Styling */
+        .meter-container { margin: 25px 0; padding: 20px; background: #fff0f5; border-radius: 20px; border: 2px dashed var(--accent-pink); }
+        input[type=range] { width: 100%; cursor: pointer; accent-color: var(--accent-pink); height: 10px; border-radius: 5px; }
+        #meterStatus { font-weight: bold; color: var(--accent-pink); margin-top: 15px; font-size: 1.4rem; transition: 0.3s; }
+
+        .gallery { width: 100%; height: 350px; margin: 15px 0; border-radius: 20px; overflow: hidden; position: relative; border: 4px solid var(--accent-pink); background: #fff; display: flex; justify-content: center; align-items: center; }
+        .slide { max-width: 100%; max-height: 100%; object-fit: contain; position: absolute; opacity: 0; transition: opacity 1s ease-in-out; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+        .active-slide { opacity: 1; }
+
+        button { padding: 15px; border-radius: 50px; border: none; background: var(--accent-pink); color: white; font-weight: bold; margin-top: 10px; width: 100%; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 10px rgba(255, 105, 180, 0.3); }
+        .quiz-opt { background: white; color: var(--accent-pink); border: 2px solid var(--accent-pink); margin-top: 10px; }
+        .no-btn { background: #999; position: absolute; width: auto; padding: 10px 20px; z-index: 100; }
+    </style>
+</head>
+<body>
+
+    <div class="heart-bg" id="heartContainer"></div>
+    <audio id="mySong"><source src="voice.mp3" type="audio/mpeg"></audio>
+
+    <div class="page active-page" id="page1"><div class="card"><h1>Hey Vinay ❤️</h1><p>I've created a little journey of us.</p><button onclick="showPage(2)">Ready? ➔</button></div></div>
+    
+    <div class="page" id="page2">
+        <div class="card">
+            <h1>Dear Vinay... 💌</h1>
+            <p style="text-align: left; font-style: italic; font-size: 0.95rem; line-height: 1.5;">From the moment we started talking, my world became so much brighter. I never thought I’d find someone who makes me laugh, supports me, and understands me the way you do.<br><br>You aren't just a part of my life; you are the best part of it.<br><br>I wanted to gift you something on this Valentine's Day but I can't afford that right now... so I decided to make this little digital surprise to show you how much you mean to me.<br><br>Thank you for being the amazing person you are. I’m so lucky to have you.<br><br><b>With all my love,<br>Your's Anu ❤️</b></p>
+            <button onclick="showPage('2-5')">Next ➔</button>
+        </div>
+    </div>
+
+    <div class="page" id="page2-5">
+        <div class="card">
+            <h1>Measure My Love 💖</h1>
+            <p>Slide the bar to see how much I love you!</p>
+            <div class="meter-container">
+                <input type="range" id="loveSlider" min="0" max="100" value="0" oninput="updateMeter(this.value)">
+                <div id="meterStatus">0%</div>
+            </div>
+            <button onclick="showPage(3)">See our memories ➔</button>
+        </div>
+    </div>
+
+    <div class="page" id="page3"><div class="card"><h1>Memories ✨</h1><div class="gallery">
+        <img src="https://res.cloudinary.com/dlehnwhpi/image/upload/v1770169490/WhatsApp_Image_2026-02-03_at_4.38.48_PM_2_dg0oop.jpg" class="slide active-slide">
+        <img src="https://res.cloudinary.com/dlehnwhpi/image/upload/v1770169612/WhatsApp_Image_2026-02-03_at_4.38.48_PM_1_mhx4o2.jpg" class="slide">
+        <img src="https://res.cloudinary.com/dlehnwhpi/image/upload/v1770169659/WhatsApp_Image_2026-02-03_at_4.38.48_PM_sws1ib.jpg" class="slide">
+        <img src="https://res.cloudinary.com/dlehnwhpi/image/upload/v1770169687/WhatsApp_Image_2026-02-03_at_4.38.47_PM_1_r1uuyg.jpg" class="slide">
+        <img src="https://res.cloudinary.com/dlehnwhpi/image/upload/v1770169709/WhatsApp_Image_2026-02-03_at_4.38.47_PM_tlcbh8.jpg" class="slide">
+    </div><button onclick="showPage(4)">Start the Quiz! ➔</button></div></div>
+
+    <div class="page" id="page4"><div class="card"><div class="score-box">Score: <span class="currentScore">0</span>/30</div><h1>Q1 ✍️</h1><p>When is our love anniversary?</p><button class="quiz-opt" onclick="wrongAnswer()">A: 12-06-2018</button><button class="quiz-opt" onclick="correctAnswer(5)">B: 10-06-2018</button></div></div>
+    <div class="page" id="page5"><div class="card"><div class="score-box">Score: <span class="currentScore">0</span>/30</div><h1>Q2 ✍️</h1><p>Which movie we watched together?</p><button class="quiz-opt" onclick="wrongAnswer()">A: Aacharya</button><button class="quiz-opt" onclick="correctAnswer(6)">B: Paagal</button></div></div>
+    <div class="page" id="page6"><div class="card"><div class="score-box">Score: <span class="currentScore">0</span>/30</div><h1>Q3 ✍️</h1><p>Do you love me??</p><button class="quiz-opt" onclick="wrongAnswer()">A: Yes</button><button class="quiz-opt" onclick="correctAnswer(7)">B: Of course yess!</button></div></div>
+
+    <div class="page" id="page7"><div class="card"><div class="score-box">Final Score: <span id="finalScore">0</span>/30 🌟</div><h1>Vinay... 🌹</h1><p>Will you be my Valentine?</p><div style="height: 140px; position: relative; margin-top:20px;"><button onclick="celebrate()">YES! 💖</button><button class="no-btn" id="noBtn" onmouseover="moveNo()">NO 😜</button></div></div></div>
+
+    <div class="page" id="page8"><div class="card"><h1>Yay! 🎆</h1><p>I love you forever! Listen to the song... 🎵</p><p>❤️ Anu & Vinay ❤️</p></div></div>
+
+    <script>
+        let score = 0;
+
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById('page' + num).classList.add('active-page');
+            
+            // Sync scores
+            document.querySelectorAll('.currentScore').forEach(el => el.innerText = score);
+            if(document.getElementById('finalScore')) document.getElementById('finalScore').innerText = score;
+            
+            if(num === 3) startGallery();
+        }
+
+        // Love Meter Logic
+        function updateMeter(val) {
+            const status = document.getElementById('meterStatus');
+            if(val < 100) {
+                status.innerText = val + "%";
+                status.style.color = "var(--accent-pink)";
+            } else {
+                status.innerText = "Infinity% ❤️♾️";
+                status.style.color = "#ff0000";
+            }
+        }
+
+        function correctAnswer(nextPage) { score += 10; alert("Correct! 🎉"); showPage(nextPage); }
+        function wrongAnswer() { alert("Oops! Try again! ❌"); }
+        
+        function celebrate() {
+            showPage(8);
+            document.getElementById("mySong").play();
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: Math.random(), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+
+        let galleryInterval;
+        function startGallery() {
+            if (galleryInterval) clearInterval(galleryInterval);
+            let cur = 0; const s = document.querySelectorAll('.slide');
+            galleryInterval = setInterval(() => { 
+                s[cur].classList.remove('active-slide'); 
+                cur = (cur + 1) % s.length; 
+                s[cur].classList.add('active-slide'); 
+            }, 3000);
+        }
+
+        function moveNo() { 
+            const b = document.getElementById('noBtn'); 
+            b.style.left = Math.random()*80 + 'vw'; 
+            b.style.top = Math.random()*80 + 'vh'; 
+            b.style.position = 'fixed'; 
+        }
+        
+        function createHeart() { 
+            const h = document.createElement('div'); 
+            h.classList.add('white-heart'); h.innerHTML = '🤍'; 
+            h.style.left = Math.random() * 100 + 'vw'; 
+            document.getElementById('heartContainer').appendChild(h); 
+            setTimeout(() => h.remove(), 6000); 
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
